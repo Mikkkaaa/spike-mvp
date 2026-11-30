@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1020"><title>Spike — эффект рекламы</title>
+  <link rel="icon" href="./brand/logo/spike-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./brand/tokens.css"><link rel="stylesheet" href="./src/styles.css">
+  <script async src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body><main class="shell">
+  <header><a class="brand" href="./"><img src="./brand/logo/spike-mark-dark-bg.svg" alt=""><span>SPIKE</span></a></header>
+  <section class="intro"><p class="eyebrow">АНАЛИЗ ПОИСКОВОГО СПРОСА</p><h1>Реклама<br>дала <em>всплеск?</em></h1><p class="lead">Сравните динамику запросов до и после запуска кампании. Импортируйте недельные данные из Вордстата или попробуйте пример.</p></section>
+  <section class="panel controls" aria-labelledby="data-title"><div class="section-head"><div><h2 id="data-title">Выберите источник</h2></div><span id="source-label" class="source-label">Публичный пример</span></div>
+    <label class="mode-label">Шаг следующего CSV<select id="cadence"><option value="week">Неделя</option><option value="month">Месяц</option></select></label><div class="actions"><button id="example-btn" class="button button-primary">Открыть пример <span>↗</span></button><label class="button button-secondary" for="csv-file">Импорт CSV</label><input id="csv-file" type="file" accept=".csv,text/csv"></div>
+    <p class="hint">CSV: <code>date,value</code>. Выберите шаг перед импортом. Для недель дата должна быть понедельником, для месяцев первым числом. Каждый период должен присутствовать, повторы и пропуски не допускаются.</p>
+    <div class="dates"><label>Первый период<input id="start-date" type="date"></label><label>Последний период<input id="end-date" type="date"></label></div><p class="hint date-hint">Выбранные даты обозначают включённые начала периодов.</p>
+    <div id="error" class="error" role="alert" hidden></div><div id="quality" class="quality" aria-live="polite"></div><div id="provenance" class="provenance"></div>
+  </section>
+  <section class="results"><div class="section-head"><div><h2>Изменение спроса</h2></div><span id="period-label" class="source-label"></span></div>
+    <div class="metrics"><article class="metric"><span>ОТКЛОНЕНИЕ</span><strong id="deviation">—</strong><small id="percent">—</small></article><article class="metric"><span>СРЕДНЕЕ В КАМПАНИЮ</span><strong id="actual">—</strong><small id="period-unit">на период</small></article><article class="metric"><span>БАЗОВЫЙ УРОВЕНЬ</span><strong id="baseline">—</strong><small>среднее до кампании</small></article></div>
+    <div class="chart-card"><div class="chart-title"><span>СПРОС ПО ПЕРИОДАМ</span><span class="legend"><i class="actual-dot"></i>Факт <i class="base-dot"></i>База</span></div><div id="chart" class="chart" role="img" aria-label="График спроса по периодам"></div><div class="chart-foot"><span>До кампании</span><span>Кампания</span></div></div>
+    <article class="insight-card"><h3>Краткий вывод</h3><p id="report-summary" aria-live="polite">Загрузите данные, чтобы получить сводку.</p></article>
+    <article class="insight-card radar"><div class="section-head"><h3>Исторический радар</h3><span id="radar-count" class="source-label">—</span></div><p>Отмечены периоды, где значение на 30% или больше выше среднего за 4 предыдущих периода. Это анализ загруженной истории, автоматического мониторинга нет.</p><ul id="radar-list"><li>Загрузите данные, чтобы проверить историю.</li></ul></article>
+    <p class="caveat"><b>Это оценка, а не доказательство причинности.</b> На поисковый спрос влияют сезонность, конкуренты и другие события. База кампании — простое среднее всех доступных периодов до начала кампании, минимум 4 периода.</p>
+  </section>
+  <footer><span>SPIKE</span><span id="unit-label">единица измерения: запросы</span></footer>
+</main><script type="module" src="./src/app.mjs"></script></body></html>
